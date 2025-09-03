@@ -1,37 +1,57 @@
 {% extends "base.html" %}
 
-{% block title %}Crear Examen{% endblock %}
+{% block title %}Crear Examen - Quiz App{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-md-8 offset-md-2">
+<div class="row justify-content-center">
+    <div class="col-md-8">
         <div class="card">
-            <div class="card-header">
-                <h2>Crear Nuevo Examen</h2>
+            <div class="card-header text-center">
+                <h2 class="mb-0">
+                    <i class="fas fa-plus-circle me-2"></i>
+                    Crear Nuevo Examen
+                </h2>
             </div>
             <div class="card-body">
                 <form method="post">
                     {% csrf_token %}
                     
-                    <div class="mb-3">
-                        <label for="{{ form.title.id_for_label }}" class="form-label">Título</label>
+                    <div class="mb-4">
+                        <label for="{{ form.title.id_for_label }}" class="form-label">
+                            <i class="fas fa-heading me-2"></i>Título del Examen
+                        </label>
                         {{ form.title }}
                         {% if form.title.errors %}
-                            <div class="text-danger">{{ form.title.errors }}</div>
+                            <div class="text-danger mt-2">
+                                <i class="fas fa-exclamation-triangle me-1"></i>
+                                {{ form.title.errors }}
+                            </div>
                         {% endif %}
                     </div>
-                    
-                    <div class="mb-3">
-                        <label for="{{ form.description.id_for_label }}" class="form-label">Descripción</label>
+
+                    <div class="mb-4">
+                        <label for="{{ form.description.id_for_label }}" class="form-label">
+                            <i class="fas fa-align-left me-2"></i>Descripción
+                        </label>
                         {{ form.description }}
                         {% if form.description.errors %}
-                            <div class="text-danger">{{ form.description.errors }}</div>
+                            <div class="text-danger mt-2">
+                                <i class="fas fa-exclamation-triangle me-1"></i>
+                                {{ form.description.errors }}
+                            </div>
                         {% endif %}
+                        <small class="form-text text-muted">
+                            Proporciona una breve descripción del examen (opcional)
+                        </small>
                     </div>
-                    
+
                     <div class="d-flex justify-content-between">
-                        <a href="{% url 'exam_list' %}" class="btn btn-secondary">Cancelar</a>
-                        <button type="submit" class="btn btn-primary">Continuar</button>
+                        <a href="{% url 'exam_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-arrow-right me-2"></i>Continuar
+                        </button>
                     </div>
                 </form>
             </div>

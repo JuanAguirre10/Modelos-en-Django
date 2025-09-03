@@ -1,4 +1,4 @@
-
+/* Estilos CSS mejorados para Quiz App - Preguntas visibles */
 :root {
     --primary-color: #667eea;
     --primary-dark: #5a6fd8;
@@ -190,10 +190,16 @@ h2 {
 
 .card-header {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
+    color: white !important;
     border: none;
     padding: 1.5rem;
     font-weight: 600;
+}
+
+.card-header h2 {
+    color: white !important;
+    background: none !important;
+    -webkit-text-fill-color: white !important;
 }
 
 .card-body {
@@ -251,57 +257,134 @@ h2 {
     color: white;
 }
 
-/* Accordion moderno */
-.accordion-item {
-    border: none;
-    border-radius: var(--border-radius);
-    margin-bottom: 1rem;
-    box-shadow: var(--shadow);
-    overflow: hidden;
+/* ===== ESTILOS MEJORADOS PARA ACCORDION Y PREGUNTAS ===== */
+
+/* Accordion moderno - PREGUNTAS MÁS VISIBLES */
+.accordion {
+    margin-top: 2rem;
 }
 
+.accordion-item {
+    border: 2px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    background: white;
+}
+
+/* Botón del accordion - PREGUNTA PRINCIPAL */
 .accordion-button {
     background: white;
     border: none;
-    padding: 1.5rem;
+    padding: 1.5rem 2rem;
     font-weight: 600;
+    font-size: 1.1rem;
+    color: #000000 !important; /* TEXTO NEGRO FORZADO */
     transition: var(--transition);
+    position: relative;
+    text-align: left;
+    line-height: 1.4;
 }
 
 .accordion-button:not(.collapsed) {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
+    color: white !important;
+    box-shadow: none;
 }
 
 .accordion-button:focus {
-    box-shadow: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
     border: none;
+}
+
+.accordion-button:hover {
+    background: var(--gray-100);
+    transform: translateY(-2px);
+}
+
+.accordion-button:not(.collapsed):hover {
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-color));
+}
+
+/* Flecha del accordion */
+.accordion-button::after {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.accordion-button:not(.collapsed)::after {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+/* Contenido del accordion - RESPUESTAS */
+.accordion-collapse {
+    transition: var(--transition);
 }
 
 .accordion-body {
-    padding: 1.5rem;
+    padding: 2rem;
     background: var(--gray-100);
+    border-top: 2px solid var(--gray-200);
 }
 
-/* Lista de grupos moderna */
+/* ===== ESTILOS PARA LISTA DE RESPUESTAS ===== */
+
+/* Lista de opciones mejorada */
+.list-group {
+    margin: 0;
+}
+
 .list-group-item {
-    border: none;
+    border: 2px solid var(--gray-200);
     padding: 1rem 1.5rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
     border-radius: var(--border-radius);
     transition: var(--transition);
     background: white;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: #000000 !important; /* TEXTO NEGRO PARA OPCIONES */
+    font-weight: 500;
+    position: relative;
 }
 
 .list-group-item:hover {
-    transform: translateX(5px);
+    transform: translateX(10px);
     box-shadow: var(--shadow);
+    border-color: var(--primary-color);
 }
 
+.list-group-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Respuesta correcta destacada */
 .list-group-item-success {
-    background: linear-gradient(135deg, #48bb78, #38a169);
+    background: linear-gradient(135deg, #48bb78, #38a169) !important;
+    color: white !important;
+    border-color: #48bb78;
+    position: relative;
+}
+
+.list-group-item-success:before {
+    content: '✓';
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #38a169;
     color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
 }
 
 /* Badges modernos */
@@ -311,10 +394,50 @@ h2 {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    margin-left: 1rem;
 }
 
 .bg-success {
     background: linear-gradient(135deg, #48bb78, #38a169) !important;
+}
+
+/* ===== NUMERACIÓN DE PREGUNTAS ===== */
+
+/* Agregar número a las preguntas */
+.accordion-button:before {
+    content: counter(question-counter) '. ';
+    counter-increment: question-counter;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.accordion-button:not(.collapsed):before {
+    color: white;
+}
+
+.accordion {
+    counter-reset: question-counter;
+}
+
+/* ===== MEJORAS DE ACCESIBILIDAD Y UX ===== */
+
+/* Estado de enfoque mejorado */
+.accordion-button:focus,
+.list-group-item:focus {
+    outline: 3px solid rgba(102, 126, 234, 0.5);
+    outline-offset: 2px;
+}
+
+/* Indicador de pregunta sin respuestas */
+.no-choices-message {
+    background: linear-gradient(135deg, #ed8936, #dd6b20);
+    color: white;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    font-weight: 500;
 }
 
 /* Form checks modernos */
@@ -334,6 +457,7 @@ h2 {
 .form-check-label {
     font-weight: 500;
     margin-left: 0.5rem;
+    color: #000000 !important; /* TEXTO NEGRO */
 }
 
 /* Animaciones */
@@ -366,6 +490,44 @@ h2 {
     font-weight: 500;
 }
 
+/* ===== ESTILOS ESPECÍFICOS PARA MEJORAR VISIBILIDAD ===== */
+
+/* Asegurar que todos los textos importantes sean visibles */
+.accordion-button,
+.accordion-button * {
+    color: #000000 !important;
+    text-decoration: none !important;
+}
+
+.accordion-button:not(.collapsed),
+.accordion-button:not(.collapsed) * {
+    color: white !important;
+}
+
+/* Mejorar contraste en opciones */
+.list-group-item {
+    color: #2d3748 !important;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Header de sección de preguntas */
+.questions-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.questions-header h2 {
+    color: white !important;
+    background: none !important;
+    -webkit-text-fill-color: white !important;
+    margin-bottom: 0;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .main-container {
@@ -383,6 +545,20 @@ h2 {
     
     .btn {
         padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .accordion-button {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    .accordion-body {
+        padding: 1.5rem;
+    }
+    
+    .list-group-item {
+        padding: 0.75rem 1rem;
         font-size: 0.9rem;
     }
 }

@@ -1,4 +1,4 @@
-
+/* Estilos CSS modernos para Quiz App */
 :root {
     --primary-color: #667eea;
     --primary-dark: #5a6fd8;
@@ -190,10 +190,16 @@ h2 {
 
 .card-header {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
+    color: white !important;
     border: none;
     padding: 1.5rem;
     font-weight: 600;
+}
+
+.card-header h2 {
+    color: white !important;
+    background: none !important;
+    -webkit-text-fill-color: white !important;
 }
 
 .card-body {
